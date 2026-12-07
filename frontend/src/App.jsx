@@ -1,5 +1,5 @@
-
-import { useEffect, useState } from "react";
+﻿
+import { useEffect, useRef, useState } from "react";
 import { Search, SlidersHorizontal, Check } from "lucide-react";
 
 import Navbar from "./components/Navbar";
@@ -10,6 +10,8 @@ import CartDrawer from "./components/CartDrawer";
 import Checkout from "./components/Checkout";
 import OrderConfirmation from "./components/OrderConfirmation";
 import AuthModal from "./components/AuthModal";
+import AddressManager from "./components/AddressManager";
+import MyOrders from "./components/MyOrders";
 import Chatbot from "./components/chatbot/Chatbot";
 
 import {
@@ -19,6 +21,11 @@ import {
   getAccessToken,
   getCurrentCustomer,
   logoutCustomer,
+  getCart,
+  addCartItem,
+  updateCartItem,
+  removeCartItem,
+  clearCart,
 } from "./services/api";
 
 import "./App.css";
@@ -60,14 +67,41 @@ function App() {
   const [checkoutError, setCheckoutError] = useState("");
   const [orderConfirmation, setOrderConfirmation] = useState(null);
 
+  const orderSubmissionLock = useRef(false);
+
   // Authentication state
   const [currentCustomer, setCurrentCustomer] = useState(null);
   const [isAuthOpen, setIsAuthOpen] = useState(false);
+  const [showAddressManager, setShowAddressManager] = useState(false);
+  const [showMyOrders, setShowMyOrders] = useState(false);
 
   const cartCount = cartItems.reduce(
     (total, item) => total + item.quantity,
     0
   );
+
+  // Load the server-side cart for the current guest or customer.
+  useEffect(() => {
+    let cancelled = false;
+
+    async function loadCart() {
+      try {
+        const response = await getCart();
+
+        if (!cancelled) {
+          setCartItems(response.items || []);
+        }
+      } catch (err) {
+        console.error("Cart loading error:", err);
+      }
+    }
+
+    loadCart();
+
+    return () => {
+      cancelled = true;
+    };
+  }, [currentCustomer]);
 
   // Restore customer session when the application starts
   useEffect(() => {
@@ -111,6 +145,8 @@ function App() {
   function handleLogout() {
     logoutCustomer();
     setCurrentCustomer(null);
+    setShowAddressManager(false);
+    setShowMyOrders(false);
   }
 
   // Shared Navbar properties
@@ -120,6 +156,16 @@ function App() {
     customer: currentCustomer,
     onAccountClick: () => setIsAuthOpen(true),
     onLogout: handleLogout,
+    onAddressesClick: () => {
+      setShowMyOrders(false);
+      setShowCheckout(false);
+      setShowAddressManager(true);
+    },
+    onOrdersClick: () => {
+      setShowAddressManager(false);
+      setShowCheckout(false);
+      setShowMyOrders(true);
+    },
   };
 
   // Fetch categories
@@ -191,51 +237,66 @@ function App() {
     };
   }, [selectedCategory, search, sortBy]);
 
-  // Add item to cart
-  function handleAddToCart(product) {
-    setCartItems((previousItems) => {
-      const existingItem = previousItems.find(
-        (item) => item.external_id === product.external_id
-      );
-
-      if (existingItem) {
-        return previousItems.map((item) =>
-          item.external_id === product.external_id
-            ? { ...item, quantity: item.quantity + 1 }
-            : item
-        );
-      }
-
-      return [...previousItems, { ...product, quantity: 1 }];
-    });
-
-    setToastMessage(`${product.product_name} added to your cart`);
-
-    setTimeout(() => {
-      setToastMessage("");
-    }, 3000);
+  // Refresh the shared PostgreSQL cart after chatbot actions.
+  async function handleChatbotCartUpdated() {
+    const response = await getCart();
+    setCartItems(response.items || []);
   }
 
-  // Increase or decrease quantity
-  function handleUpdateQuantity(productId, change) {
-    setCartItems((previousItems) =>
-      previousItems
-        .map((item) =>
-          item.external_id === productId
-            ? { ...item, quantity: item.quantity + change }
-            : item
-        )
-        .filter((item) => item.quantity > 0)
-    );
+  // Add item to the PostgreSQL cart.
+  async function handleAddToCart(product) {
+    try {
+      const response = await addCartItem(product.external_id, 1);
+      setCartItems(response.items || []);
+
+      setToastMessage(`${product.product_name} added to your cart`);
+
+      setTimeout(() => {
+        setToastMessage("");
+      }, 3000);
+    } catch (err) {
+      setToastMessage(err.message || "Unable to add item to cart.");
+    }
   }
 
-  // Remove item
-  function handleRemoveItem(productId) {
-    setCartItems((previousItems) =>
-      previousItems.filter(
-        (item) => item.external_id !== productId
-      )
+  // Increase or decrease an item's server-side quantity.
+  async function handleUpdateQuantity(productId, change) {
+    const item = cartItems.find(
+      (cartItem) => cartItem.external_id === productId
     );
+
+    if (!item) return;
+
+    const nextQuantity = item.quantity + change;
+
+    try {
+      const response = nextQuantity <= 0
+        ? await removeCartItem(productId)
+        : await updateCartItem(productId, nextQuantity);
+
+      setCartItems(response.items || []);
+    } catch (err) {
+      setToastMessage(err.message || "Unable to update cart.");
+    }
+  }
+
+  // Remove one item from the server-side cart.
+  async function handleRemoveItem(productId) {
+    try {
+      const response = await removeCartItem(productId);
+      setCartItems(response.items || []);
+    } catch (err) {
+      setToastMessage(err.message || "Unable to remove item.");
+    }
+  }
+
+  async function handleClearCart() {
+    try {
+      const response = await clearCart();
+      setCartItems(response.items || []);
+    } catch (err) {
+      setToastMessage(err.message || "Unable to clear cart.");
+    }
   }
 
   // Open checkout page
@@ -251,35 +312,46 @@ function App() {
     setIsCartOpen(true);
   }
 
-  // Submit order to FastAPI
-  async function handlePlaceOrder(formData) {
-    setIsSubmitting(true);
-    setCheckoutError("");
+ // Submit order to FastAPI
+async function handlePlaceOrder(formData) {
+  if (orderSubmissionLock.current) return;
+
+  orderSubmissionLock.current = true;
+  setIsSubmitting(true);
+  setCheckoutError("");
+
+  try {
+    const orderData = {
+      ...formData,
+      items: cartItems.map((item) => ({
+        external_id: item.external_id,
+        quantity: item.quantity,
+      })),
+    };
+
+    const response = await createOrder(orderData);
+
+    setOrderConfirmation(response);
 
     try {
-      const orderData = {
-        ...formData,
-        items: cartItems.map((item) => ({
-          external_id: item.external_id,
-          quantity: item.quantity,
-        })),
-      };
-
-      const response = await createOrder(orderData);
-
-      setOrderConfirmation(response);
-      setCartItems([]);
-      setShowCheckout(false);
-      setIsCartOpen(false);
-      setToastMessage("");
-    } catch (err) {
-      setCheckoutError(
-        err.message || "Something went wrong while placing your order."
-      );
-    } finally {
-      setIsSubmitting(false);
+      await clearCart();
+    } catch (clearError) {
+      console.error("Order placed, but cart clearing failed:", clearError);
     }
+
+    setCartItems([]);
+    setShowCheckout(false);
+    setIsCartOpen(false);
+    setToastMessage("");
+  } catch (err) {
+    setCheckoutError(
+      err.message || "Something went wrong while placing your order."
+    );
+  } finally {
+    orderSubmissionLock.current = false;
+    setIsSubmitting(false);
   }
+}
 
   // Search submission
   function handleSearch(event) {
@@ -348,9 +420,31 @@ function App() {
         <footer className="footer">
           <span>SAVARGURI</span>
           <p>BY GURIJALA SAI VARDHAN</p>
-          <small>© 2026 SAVARGURI. ALL RIGHTS RESERVED.</small>
+          <small>Â© 2026 SAVARGURI. ALL RIGHTS RESERVED.</small>
         </footer>
 
+        {authModal}
+      </>
+    );
+  }
+
+  // Show the saved-address management page
+  if (showAddressManager && currentCustomer) {
+    return (
+      <>
+        <Navbar {...navbarProps} />
+        <AddressManager onBack={() => setShowAddressManager(false)} />
+        {authModal}
+      </>
+    );
+  }
+
+  // Show the signed-in customer's order history.
+  if (showMyOrders && currentCustomer) {
+    return (
+      <>
+        <Navbar {...navbarProps} />
+        <MyOrders onBack={() => setShowMyOrders(false)} />
         {authModal}
       </>
     );
@@ -364,6 +458,7 @@ function App() {
 
         <Checkout
           cartItems={cartItems}
+          currentCustomer={currentCustomer}
           onBack={handleBackToCart}
           onPlaceOrder={handlePlaceOrder}
           isSubmitting={isSubmitting}
@@ -489,7 +584,7 @@ function App() {
       <footer className="footer" id="contact">
         <span>SAVARGURI</span>
         <p>BY GURIJALA SAI VARDHAN</p>
-        <small>© 2026 SAVARGURI. ALL RIGHTS RESERVED.</small>
+        <small>Â© 2026 SAVARGURI. ALL RIGHTS RESERVED.</small>
       </footer>
 
       <CartDrawer
@@ -498,6 +593,7 @@ function App() {
         cartItems={cartItems}
         onUpdateQuantity={handleUpdateQuantity}
         onRemoveItem={handleRemoveItem}
+        onClearCart={handleClearCart}
         onCheckout={handleCheckout}
       />
 
@@ -527,15 +623,19 @@ function App() {
             onClick={() => setToastMessage("")}
             aria-label="Dismiss notification"
           >
-            ×
+            Ã—
           </button>
         </div>
       )}
 
       {authModal}
-      <Chatbot />
+      <Chatbot onCartUpdated={handleChatbotCartUpdated} currentCustomer={currentCustomer} />
     </>
   );
 }
 
 export default App;
+
+
+
+

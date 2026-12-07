@@ -1,10 +1,9 @@
 
 import { useState } from "react";
-
 import ChatbotButton from "./ChatbotButton";
 import ChatbotWindow from "./ChatbotWindow";
 
-export default function Chatbot() {
+export default function Chatbot({ onCartUpdated, currentCustomer }) {
   const [isOpen, setIsOpen] = useState(false);
 
   return (
@@ -12,6 +11,8 @@ export default function Chatbot() {
       {isOpen && (
         <ChatbotWindow
           onClose={() => setIsOpen(false)}
+          onCartUpdated={onCartUpdated}
+          currentCustomer={currentCustomer}
         />
       )}
 

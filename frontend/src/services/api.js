@@ -1,5 +1,5 @@
-
-const API_BASE_URL = "http://127.0.0.1:8000/api";
+﻿
+const API_BASE_URL = "http://127.0.0.1:8001/api";
 
 const TOKEN_KEY = "savarguri_access_token";
 const GUEST_SESSION_KEY = "savarguri_guest_session";
@@ -104,6 +104,77 @@ export async function getMyOrders() {
       ...getAuthHeaders(),
     },
   });
+
+  return parseResponse(response);
+}
+
+// ==========================================
+// SAVED CUSTOMER ADDRESSES
+// ==========================================
+
+export async function getMyAddresses() {
+  const response = await fetch(`${API_BASE_URL}/addresses`, {
+    headers: {
+      ...getAuthHeaders(),
+    },
+  });
+
+  return parseResponse(response);
+}
+
+export async function createAddress(addressData) {
+  const response = await fetch(`${API_BASE_URL}/addresses`, {
+    method: "POST",
+    headers: {
+      "Content-Type": "application/json",
+      ...getAuthHeaders(),
+    },
+    body: JSON.stringify(addressData),
+  });
+
+  return parseResponse(response);
+}
+
+export async function updateAddress(addressId, addressData) {
+  const response = await fetch(
+    `${API_BASE_URL}/addresses/${encodeURIComponent(addressId)}`,
+    {
+      method: "PUT",
+      headers: {
+        "Content-Type": "application/json",
+        ...getAuthHeaders(),
+      },
+      body: JSON.stringify(addressData),
+    }
+  );
+
+  return parseResponse(response);
+}
+
+export async function setDefaultAddress(addressId) {
+  const response = await fetch(
+    `${API_BASE_URL}/addresses/${encodeURIComponent(addressId)}/default`,
+    {
+      method: "PATCH",
+      headers: {
+        ...getAuthHeaders(),
+      },
+    }
+  );
+
+  return parseResponse(response);
+}
+
+export async function deleteAddress(addressId) {
+  const response = await fetch(
+    `${API_BASE_URL}/addresses/${encodeURIComponent(addressId)}`,
+    {
+      method: "DELETE",
+      headers: {
+        ...getAuthHeaders(),
+      },
+    }
+  );
 
   return parseResponse(response);
 }
@@ -313,6 +384,28 @@ export async function sendChatMessage(
   return parseResponse(response);
 }
 
+// Save a confirmed cart action to the conversation history.
+
+export async function saveChatAction(
+  conversationId,
+  content,
+  assistantContent
+) {
+  const response = await fetch(
+    `${API_BASE_URL}/chat/conversations/${conversationId}/actions`,
+    {
+      method: "POST",
+      headers: await getChatHeaders(true),
+      body: JSON.stringify({
+        content,
+        assistant_content: assistantContent,
+      }),
+    }
+  );
+
+  return parseResponse(response);
+}
+
 // ==========================================
 // DELETE CHAT CONVERSATION
 // ==========================================
@@ -328,3 +421,87 @@ export async function deleteChatConversation(conversationId) {
 
   return parseResponse(response);
 }
+
+// ==========================================
+// SHARED CART API (WEBSITE + CHATBOT)
+// ==========================================
+
+async function getCartHeaders(includeJson = false) {
+  const headers = {
+    ...getAuthHeaders(),
+  };
+
+  if (includeJson) {
+    headers["Content-Type"] = "application/json";
+  }
+
+  // Guests use their guest session.
+  // Logged-in customers use their JWT.
+  if (!getAccessToken()) {
+    const guestToken = await getGuestSessionToken();
+    headers["X-Guest-Session"] = guestToken;
+  }
+
+  return headers;
+}
+
+// Fetch the current customer's or guest's cart.
+export async function getCart() {
+  const response = await fetch(`${API_BASE_URL}/cart`, {
+    headers: await getCartHeaders(),
+  });
+
+  return parseResponse(response);
+}
+
+// Add an item or increase its existing quantity.
+export async function addCartItem(externalId, quantity = 1) {
+  const response = await fetch(`${API_BASE_URL}/cart/items`, {
+    method: "POST",
+    headers: await getCartHeaders(true),
+    body: JSON.stringify({
+      external_id: externalId,
+      quantity,
+    }),
+  });
+
+  return parseResponse(response);
+}
+
+// Set an item's exact quantity.
+export async function updateCartItem(externalId, quantity) {
+  const response = await fetch(
+    `${API_BASE_URL}/cart/items/${encodeURIComponent(externalId)}`,
+    {
+      method: "PATCH",
+      headers: await getCartHeaders(true),
+      body: JSON.stringify({ quantity }),
+    }
+  );
+
+  return parseResponse(response);
+}
+
+// Remove one item.
+export async function removeCartItem(externalId) {
+  const response = await fetch(
+    `${API_BASE_URL}/cart/items/${encodeURIComponent(externalId)}`,
+    {
+      method: "DELETE",
+      headers: await getCartHeaders(),
+    }
+  );
+
+  return parseResponse(response);
+}
+
+// Remove every item.
+export async function clearCart() {
+  const response = await fetch(`${API_BASE_URL}/cart`, {
+    method: "DELETE",
+    headers: await getCartHeaders(),
+  });
+
+  return parseResponse(response);
+}
+
