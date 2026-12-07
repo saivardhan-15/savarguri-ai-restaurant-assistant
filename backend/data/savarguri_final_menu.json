@@ -1,363 +1,602 @@
-
 [
   {
     "product_name": "Paneer Tikka",
     "category": "Veg Starters",
     "price": 249,
-    "image_url": "https://commons.wikimedia.org/wiki/Special:FilePath/Paneer_tikka.jpg"
+    "image_url": "https://commons.wikimedia.org/wiki/Special:FilePath/Paneer_tikka.jpg",
+    "source_rating": 4.7,
+    "rating_conflict": 0,
+    "external_id": "SAVARGURI-001",
+    "category_key": "veg-starters"
   },
   {
     "product_name": "Paneer 65",
     "category": "Veg Starters",
     "price": 229,
-    "image_url": "https://commons.wikimedia.org/wiki/Special:FilePath/Paneer_65.jpg"
+    "image_url": "https://commons.wikimedia.org/wiki/Special:FilePath/Paneer_65.jpg",
+    "source_rating": 4.5,
+    "rating_conflict": 0,
+    "external_id": "SAVARGURI-002",
+    "category_key": "veg-starters"
   },
   {
     "product_name": "Hara Bhara Paneer Tikka",
     "category": "Veg Starters",
     "price": 249,
-    "image_url": "https://commons.wikimedia.org/wiki/Special:FilePath/Hariyali_Paneer_Tikka.jpg"
+    "image_url": "https://commons.wikimedia.org/wiki/Special:FilePath/Hariyali_Paneer_Tikka.jpg",
+    "source_rating": 4.6,
+    "rating_conflict": 0,
+    "external_id": "SAVARGURI-003",
+    "category_key": "veg-starters"
   },
   {
     "product_name": "Veg Manchurian",
     "category": "Veg Starters",
     "price": 189,
-    "image_url": "https://commons.wikimedia.org/wiki/Special:FilePath/Veg_manchurian_recipe.jpg"
+    "image_url": "https://commons.wikimedia.org/wiki/Special:FilePath/Veg_manchurian_recipe.jpg",
+    "source_rating": 4.3,
+    "rating_conflict": 0,
+    "external_id": "SAVARGURI-004",
+    "category_key": "veg-starters"
   },
   {
     "product_name": "Gobi Manchurian",
     "category": "Veg Starters",
     "price": 179,
-    "image_url": "https://commons.wikimedia.org/wiki/Special:FilePath/Gobi_Manchurian.jpg"
+    "image_url": "https://commons.wikimedia.org/wiki/Special:FilePath/Gobi_Manchurian.jpg",
+    "source_rating": 4.4,
+    "rating_conflict": 0,
+    "external_id": "SAVARGURI-005",
+    "category_key": "veg-starters"
   },
   {
     "product_name": "Chilli Manchurian",
     "category": "Veg Starters",
     "price": 199,
-    "image_url": "https://commons.wikimedia.org/wiki/Special:FilePath/Manchurian.jpg"
+    "image_url": "https://commons.wikimedia.org/wiki/Special:FilePath/Manchurian.jpg",
+    "source_rating": 4.2,
+    "rating_conflict": 0,
+    "external_id": "SAVARGURI-006",
+    "category_key": "veg-starters"
   },
   {
     "product_name": "Chicken 65",
     "category": "Non-Veg Starters",
     "price": 249,
-    "image_url": "https://commons.wikimedia.org/wiki/Special:FilePath/Chicken_65.jpg"
+    "image_url": "https://commons.wikimedia.org/wiki/Special:FilePath/Chicken_65.jpg",
+    "source_rating": 4.7,
+    "rating_conflict": 0,
+    "external_id": "SAVARGURI-007",
+    "category_key": "non-veg-starters"
   },
   {
     "product_name": "Chicken Tikka",
     "category": "Non-Veg Starters",
     "price": 299,
-    "image_url": "https://commons.wikimedia.org/wiki/Special:FilePath/Chicken_Tikka.jpg"
+    "image_url": "https://commons.wikimedia.org/wiki/Special:FilePath/Chicken_Tikka.jpg",
+    "source_rating": 4.8,
+    "rating_conflict": 0,
+    "external_id": "SAVARGURI-008",
+    "category_key": "non-veg-starters"
   },
   {
     "product_name": "Tandoori Chicken Tikka",
     "category": "Non-Veg Starters",
     "price": 329,
-    "image_url": "https://commons.wikimedia.org/wiki/Special:FilePath/Tandoori_chicken-MB41.jpg"
+    "image_url": "https://commons.wikimedia.org/wiki/Special:FilePath/Tandoori_chicken-MB41.jpg",
+    "source_rating": 4.6,
+    "rating_conflict": 0,
+    "external_id": "SAVARGURI-009",
+    "category_key": "non-veg-starters"
   },
   {
     "product_name": "Mutton Seekh Kebab",
     "category": "Non-Veg Starters",
     "price": 349,
-    "image_url": "https://commons.wikimedia.org/wiki/Special:FilePath/Seekh_Kebabs.jpg"
+    "image_url": "https://commons.wikimedia.org/wiki/Special:FilePath/Seekh_Kebabs.jpg",
+    "source_rating": 4.5,
+    "rating_conflict": 0,
+    "external_id": "SAVARGURI-010",
+    "category_key": "non-veg-starters"
   },
   {
     "product_name": "Fish Tikka",
     "category": "Non-Veg Starters",
     "price": 349,
-    "image_url": "https://commons.wikimedia.org/wiki/Special:FilePath/Tandoori_Fish_tikka.jpg"
+    "image_url": "https://commons.wikimedia.org/wiki/Special:FilePath/Tandoori_Fish_tikka.jpg",
+    "source_rating": 4.4,
+    "rating_conflict": 0,
+    "external_id": "SAVARGURI-011",
+    "category_key": "non-veg-starters"
   },
   {
     "product_name": "Fish 65",
     "category": "Non-Veg Starters",
     "price": 299,
-    "image_url": "https://commons.wikimedia.org/wiki/Special:FilePath/Indian_Style_Fish_Fry.jpg"
+    "image_url": "https://commons.wikimedia.org/wiki/Special:FilePath/Indian_Style_Fish_Fry.jpg",
+    "source_rating": 4.5,
+    "rating_conflict": 0,
+    "external_id": "SAVARGURI-012",
+    "category_key": "non-veg-starters"
   },
   {
     "product_name": "Prawns 65",
     "category": "Non-Veg Starters",
     "price": 369,
-    "image_url": "https://commons.wikimedia.org/wiki/Special:FilePath/Pepper_Prawn_Fry-Nellore-Andhra_Pradesh-DED_005.jpg"
+    "image_url": "https://commons.wikimedia.org/wiki/Special:FilePath/Pepper_Prawn_Fry-Nellore-Andhra_Pradesh-DED_005.jpg",
+    "source_rating": 4.6,
+    "rating_conflict": 0,
+    "external_id": "SAVARGURI-013",
+    "category_key": "non-veg-starters"
   },
   {
     "product_name": "Chicken Lollipop",
     "category": "Non-Veg Starters",
     "price": 249,
-    "image_url": "https://commons.wikimedia.org/wiki/Special:FilePath/Chicken_Lollipop.jpg"
+    "image_url": "https://commons.wikimedia.org/wiki/Special:FilePath/Chicken_Lollipop.jpg",
+    "source_rating": 4.7,
+    "rating_conflict": 0,
+    "external_id": "SAVARGURI-014",
+    "category_key": "non-veg-starters"
   },
   {
     "product_name": "Paneer Biryani",
     "category": "Veg Biryanis & Pulavs",
     "price": 159,
-    "image_url": "https://commons.wikimedia.org/wiki/Special:FilePath/Panner_Vegetable_Hyderabad_Biryani.jpg"
+    "image_url": "https://commons.wikimedia.org/wiki/Special:FilePath/Panner_Vegetable_Hyderabad_Biryani.jpg",
+    "source_rating": 4.7,
+    "rating_conflict": 0,
+    "external_id": "SAVARGURI-015",
+    "category_key": "veg-biryanis-&-pulavs"
   },
   {
     "product_name": "Vegetable Dum Biryani",
     "category": "Veg Biryanis & Pulavs",
     "price": 139,
-    "image_url": "https://commons.wikimedia.org/wiki/Special:FilePath/Vegetable_Biryani_IMG_001.jpg"
+    "image_url": "https://commons.wikimedia.org/wiki/Special:FilePath/Vegetable_Biryani_IMG_001.jpg",
+    "source_rating": 4.5,
+    "rating_conflict": 0,
+    "external_id": "SAVARGURI-016",
+    "category_key": "veg-biryanis-&-pulavs"
   },
   {
     "product_name": "Ulavacharu Veg Biryani",
     "category": "Veg Biryanis & Pulavs",
     "price": 169,
-    "image_url": "https://commons.wikimedia.org/wiki/Special:FilePath/Hyderabadi_Vegetable_Biryani.jpg"
+    "image_url": "https://commons.wikimedia.org/wiki/Special:FilePath/Hyderabadi_Vegetable_Biryani.jpg",
+    "source_rating": 4.8,
+    "rating_conflict": 0,
+    "external_id": "SAVARGURI-017",
+    "category_key": "veg-biryanis-&-pulavs"
   },
   {
     "product_name": "Kaju Biryani",
     "category": "Veg Biryanis & Pulavs",
     "price": 169,
-    "image_url": "https://commons.wikimedia.org/wiki/Special:FilePath/Veg_Kaju_Biryani.jpg"
+    "image_url": "https://commons.wikimedia.org/wiki/Special:FilePath/Veg_Kaju_Biryani.jpg",
+    "source_rating": 4.6,
+    "rating_conflict": 0,
+    "external_id": "SAVARGURI-018",
+    "category_key": "veg-biryanis-&-pulavs"
   },
   {
     "product_name": "Mushroom Biryani",
     "category": "Veg Biryanis & Pulavs",
     "price": 149,
-    "image_url": "https://commons.wikimedia.org/wiki/Special:FilePath/Mushroom_Biryani.JPG"
+    "image_url": "https://commons.wikimedia.org/wiki/Special:FilePath/Mushroom_Biryani.JPG",
+    "source_rating": 4.4,
+    "rating_conflict": 0,
+    "external_id": "SAVARGURI-019",
+    "category_key": "veg-biryanis-&-pulavs"
   },
   {
     "product_name": "Gongura Paneer Pulav",
     "category": "Veg Biryanis & Pulavs",
     "price": 159,
-    "image_url": "https://commons.wikimedia.org/wiki/Special:FilePath/Paneer_pulao_and_raita.jpg"
+    "image_url": "https://commons.wikimedia.org/wiki/Special:FilePath/Paneer_pulao_and_raita.jpg",
+    "source_rating": 4.5,
+    "rating_conflict": 0,
+    "external_id": "SAVARGURI-020",
+    "category_key": "veg-biryanis-&-pulavs"
   },
   {
     "product_name": "Chicken Dum Biryani",
     "category": "Non-Veg Biryanis & Pulavs",
     "price": 169,
-    "image_url": "https://commons.wikimedia.org/wiki/Special:FilePath/Hyderabadi_Chicken_Biryani.jpg"
+    "image_url": "https://commons.wikimedia.org/wiki/Special:FilePath/Hyderabadi_Chicken_Biryani.jpg",
+    "source_rating": 4.9,
+    "rating_conflict": 0,
+    "external_id": "SAVARGURI-021",
+    "category_key": "non-veg-biryanis-&-pulavs"
   },
   {
     "product_name": "Chicken Fry Piece Biryani",
     "category": "Non-Veg Biryanis & Pulavs",
     "price": 169,
-    "image_url": "https://commons.wikimedia.org/wiki/Special:FilePath/Kritunga_special_chicken_biriyani.JPG"
+    "image_url": "https://commons.wikimedia.org/wiki/Special:FilePath/Kritunga_special_chicken_biriyani.JPG",
+    "source_rating": 4.7,
+    "rating_conflict": 0,
+    "external_id": "SAVARGURI-022",
+    "category_key": "non-veg-biryanis-&-pulavs"
   },
   {
     "product_name": "Chicken 65 Biryani",
     "category": "Non-Veg Biryanis & Pulavs",
     "price": 179,
-    "image_url": "https://commons.wikimedia.org/wiki/Special:FilePath/Chicken_65_Biryani.jpg"
+    "image_url": "https://commons.wikimedia.org/wiki/Special:FilePath/Chicken_65_Biryani.jpg",
+    "source_rating": 4.6,
+    "rating_conflict": 0,
+    "external_id": "SAVARGURI-023",
+    "category_key": "non-veg-biryanis-&-pulavs"
   },
   {
     "product_name": "Boneless Chicken Biryani",
     "category": "Non-Veg Biryanis & Pulavs",
     "price": 179,
-    "image_url": "https://commons.wikimedia.org/wiki/Special:FilePath/Boneless_Chicken_Biryani.JPG"
+    "image_url": "https://commons.wikimedia.org/wiki/Special:FilePath/Boneless_Chicken_Biryani.JPG",
+    "source_rating": 4.8,
+    "rating_conflict": 0,
+    "external_id": "SAVARGURI-024",
+    "category_key": "non-veg-biryanis-&-pulavs"
   },
   {
     "product_name": "Gongura Chicken Biryani",
     "category": "Non-Veg Biryanis & Pulavs",
     "price": 179,
-    "image_url": "https://commons.wikimedia.org/wiki/Special:FilePath/Telangana_Biryani.jpg"
+    "image_url": "https://commons.wikimedia.org/wiki/Special:FilePath/Telangana_Biryani.jpg",
+    "source_rating": 4.7,
+    "rating_conflict": 0,
+    "external_id": "SAVARGURI-025",
+    "category_key": "non-veg-biryanis-&-pulavs"
   },
   {
     "product_name": "Mutton Dum Biryani",
     "category": "Non-Veg Biryanis & Pulavs",
     "price": 179,
-    "image_url": "https://commons.wikimedia.org/wiki/Special:FilePath/Mutton_biryani.JPG"
+    "image_url": "https://commons.wikimedia.org/wiki/Special:FilePath/Mutton_biryani.JPG",
+    "source_rating": 4.8,
+    "rating_conflict": 0,
+    "external_id": "SAVARGURI-026",
+    "category_key": "non-veg-biryanis-&-pulavs"
   },
   {
     "product_name": "Mutton Fried Piece Biryani",
     "category": "Non-Veg Biryanis & Pulavs",
     "price": 179,
-    "image_url": "https://commons.wikimedia.org/wiki/Special:FilePath/Hyderabadi_mutton_biryani.jpg"
+    "image_url": "https://commons.wikimedia.org/wiki/Special:FilePath/Hyderabadi_mutton_biryani.jpg",
+    "source_rating": 4.6,
+    "rating_conflict": 0,
+    "external_id": "SAVARGURI-027",
+    "category_key": "non-veg-biryanis-&-pulavs"
   },
   {
     "product_name": "Prawns Fry Biryani",
     "category": "Non-Veg Biryanis & Pulavs",
     "price": 179,
-    "image_url": "https://commons.wikimedia.org/wiki/Special:FilePath/Prawn_Biryani,_Hyderabad.jpg"
+    "image_url": "https://commons.wikimedia.org/wiki/Special:FilePath/Prawn_Biryani,_Hyderabad.jpg",
+    "source_rating": 4.5,
+    "rating_conflict": 0,
+    "external_id": "SAVARGURI-028",
+    "category_key": "non-veg-biryanis-&-pulavs"
   },
   {
     "product_name": "Paneer Butter Masala",
     "category": "Veg Curries",
     "price": 279,
-    "image_url": "https://commons.wikimedia.org/wiki/Special:FilePath/Paneer_butter_masala_2.jpg"
+    "image_url": "https://commons.wikimedia.org/wiki/Special:FilePath/Paneer_butter_masala_2.jpg",
+    "source_rating": 4.7,
+    "rating_conflict": 0,
+    "external_id": "SAVARGURI-029",
+    "category_key": "veg-curries"
   },
   {
     "product_name": "Kaju Paneer Curry",
     "category": "Veg Curries",
     "price": 299,
-    "image_url": "https://commons.wikimedia.org/wiki/Special:FilePath/Shahi_Paneer.JPG"
+    "image_url": "https://commons.wikimedia.org/wiki/Special:FilePath/Shahi_Paneer.JPG",
+    "source_rating": 4.5,
+    "rating_conflict": 0,
+    "external_id": "SAVARGURI-030",
+    "category_key": "veg-curries"
   },
   {
     "product_name": "Mixed Veg Curry",
     "category": "Veg Curries",
     "price": 199,
-    "image_url": "https://commons.wikimedia.org/wiki/Special:FilePath/Mixed_Vegetable_Curry.JPG"
+    "image_url": "https://commons.wikimedia.org/wiki/Special:FilePath/Mixed_Vegetable_Curry.JPG",
+    "source_rating": 4.3,
+    "rating_conflict": 0,
+    "external_id": "SAVARGURI-031",
+    "category_key": "veg-curries"
   },
   {
     "product_name": "Vegetable Kofta Curry",
     "category": "Veg Curries",
     "price": 249,
-    "image_url": "https://commons.wikimedia.org/wiki/Special:FilePath/Malai_Kofta_Curry.jpg"
+    "image_url": "https://commons.wikimedia.org/wiki/Special:FilePath/Malai_Kofta_Curry.jpg",
+    "source_rating": 4.4,
+    "rating_conflict": 0,
+    "external_id": "SAVARGURI-032",
+    "category_key": "veg-curries"
   },
   {
     "product_name": "Mushroom Masala",
     "category": "Veg Curries",
     "price": 259,
-    "image_url": "https://commons.wikimedia.org/wiki/Special:FilePath/Mushroom_Tikka_Masala_by_Preeti_Tamilarasan.jpg"
+    "image_url": "https://commons.wikimedia.org/wiki/Special:FilePath/Mushroom_Tikka_Masala_by_Preeti_Tamilarasan.jpg",
+    "source_rating": 4.5,
+    "rating_conflict": 0,
+    "external_id": "SAVARGURI-033",
+    "category_key": "veg-curries"
   },
   {
     "product_name": "Andhra Chicken Curry",
     "category": "Non-Veg Curries",
     "price": 299,
-    "image_url": "https://commons.wikimedia.org/wiki/Special:FilePath/Andhra_kodi_kura_(chicken_gravy).JPG"
+    "image_url": "https://commons.wikimedia.org/wiki/Special:FilePath/Andhra_kodi_kura_(chicken_gravy).JPG",
+    "source_rating": 4.7,
+    "rating_conflict": 0,
+    "external_id": "SAVARGURI-034",
+    "category_key": "non-veg-curries"
   },
   {
     "product_name": "Butter Chicken",
     "category": "Non-Veg Curries",
     "price": 329,
-    "image_url": "https://commons.wikimedia.org/wiki/Special:FilePath/Indian_Butter_Chicken.jpg"
+    "image_url": "https://commons.wikimedia.org/wiki/Special:FilePath/Indian_Butter_Chicken.jpg",
+    "source_rating": 4.8,
+    "rating_conflict": 0,
+    "external_id": "SAVARGURI-035",
+    "category_key": "non-veg-curries"
   },
   {
     "product_name": "Chicken Masala",
     "category": "Non-Veg Curries",
     "price": 279,
-    "image_url": "https://commons.wikimedia.org/wiki/Special:FilePath/Chicken_curry_masala.JPG"
+    "image_url": "https://commons.wikimedia.org/wiki/Special:FilePath/Chicken_curry_masala.JPG",
+    "source_rating": 4.5,
+    "rating_conflict": 0,
+    "external_id": "SAVARGURI-036",
+    "category_key": "non-veg-curries"
   },
   {
     "product_name": "Hyderabadi Chicken Curry",
     "category": "Non-Veg Curries",
     "price": 319,
-    "image_url": "https://commons.wikimedia.org/wiki/Special:FilePath/Chicken_Korma.JPG"
+    "image_url": "https://commons.wikimedia.org/wiki/Special:FilePath/Chicken_Korma.JPG",
+    "source_rating": 4.7,
+    "rating_conflict": 0,
+    "external_id": "SAVARGURI-037",
+    "category_key": "non-veg-curries"
   },
   {
     "product_name": "Mutton Curry",
     "category": "Non-Veg Curries",
     "price": 369,
-    "image_url": "https://commons.wikimedia.org/wiki/Special:FilePath/Mutton_curry.jpg"
+    "image_url": "https://commons.wikimedia.org/wiki/Special:FilePath/Mutton_curry.jpg",
+    "source_rating": 4.6,
+    "rating_conflict": 0,
+    "external_id": "SAVARGURI-038",
+    "category_key": "non-veg-curries"
   },
   {
     "product_name": "Mutton Korma",
     "category": "Non-Veg Curries",
     "price": 389,
-    "image_url": "https://commons.wikimedia.org/wiki/Special:FilePath/Mutton_Korma_(Indian).jpg"
+    "image_url": "https://commons.wikimedia.org/wiki/Special:FilePath/Mutton_Korma_(Indian).jpg",
+    "source_rating": 4.5,
+    "rating_conflict": 0,
+    "external_id": "SAVARGURI-039",
+    "category_key": "non-veg-curries"
   },
   {
     "product_name": "Butter Naan",
     "category": "Breads",
     "price": 45,
-    "image_url": "https://commons.wikimedia.org/wiki/Special:FilePath/Butter_Naan.jpg"
+    "image_url": "https://commons.wikimedia.org/wiki/Special:FilePath/Butter_Naan.jpg",
+    "source_rating": 4.6,
+    "rating_conflict": 0,
+    "external_id": "SAVARGURI-040",
+    "category_key": "breads"
   },
   {
     "product_name": "Garlic Naan",
     "category": "Breads",
     "price": 59,
-    "image_url": "https://commons.wikimedia.org/wiki/Special:FilePath/Garlic_Naan_(5550511620).jpg"
+    "image_url": "https://commons.wikimedia.org/wiki/Special:FilePath/Garlic_Naan_(5550511620).jpg",
+    "source_rating": 4.7,
+    "rating_conflict": 0,
+    "external_id": "SAVARGURI-041",
+    "category_key": "breads"
   },
   {
     "product_name": "Tandoori Roti",
     "category": "Breads",
     "price": 35,
-    "image_url": "https://commons.wikimedia.org/wiki/Special:FilePath/Tandoori-roti.jpg"
+    "image_url": "https://commons.wikimedia.org/wiki/Special:FilePath/Tandoori-roti.jpg",
+    "source_rating": 4.3,
+    "rating_conflict": 0,
+    "external_id": "SAVARGURI-042",
+    "category_key": "breads"
   },
   {
     "product_name": "Aloo Paratha",
     "category": "Breads",
     "price": 79,
-    "image_url": "https://commons.wikimedia.org/wiki/Special:FilePath/Aloo_Paratha.JPG"
+    "image_url": "https://commons.wikimedia.org/wiki/Special:FilePath/Aloo_Paratha.JPG",
+    "source_rating": 4.5,
+    "rating_conflict": 0,
+    "external_id": "SAVARGURI-043",
+    "category_key": "breads"
   },
   {
     "product_name": "Masala Kulcha",
     "category": "Breads",
     "price": 89,
-    "image_url": "https://commons.wikimedia.org/wiki/Special:FilePath/Amritsari_kulcha_with_cholle.jpg"
+    "image_url": "https://commons.wikimedia.org/wiki/Special:FilePath/Amritsari_kulcha_with_cholle.jpg",
+    "source_rating": 4.4,
+    "rating_conflict": 0,
+    "external_id": "SAVARGURI-044",
+    "category_key": "breads"
   },
   {
     "product_name": "Masala Dosa",
     "category": "South Indian",
     "price": 99,
-    "image_url": "https://commons.wikimedia.org/wiki/Special:FilePath/Masala_Dosa.jpg"
+    "image_url": "https://commons.wikimedia.org/wiki/Special:FilePath/Masala_Dosa.jpg",
+    "source_rating": 4.7,
+    "rating_conflict": 0,
+    "external_id": "SAVARGURI-045",
+    "category_key": "south-indian"
   },
   {
     "product_name": "Mysore Masala Dosa",
     "category": "South Indian",
     "price": 119,
-    "image_url": "https://commons.wikimedia.org/wiki/Special:FilePath/Mysore_Masala_Dosa.jpg"
+    "image_url": "https://commons.wikimedia.org/wiki/Special:FilePath/Mysore_Masala_Dosa.jpg",
+    "source_rating": 4.8,
+    "rating_conflict": 0,
+    "external_id": "SAVARGURI-046",
+    "category_key": "south-indian"
   },
   {
     "product_name": "Ghee Roast Dosa",
     "category": "South Indian",
     "price": 129,
-    "image_url": "https://commons.wikimedia.org/wiki/Special:FilePath/Ghee_Roast_Dosa.jpg"
+    "image_url": "https://commons.wikimedia.org/wiki/Special:FilePath/Ghee_Roast_Dosa.jpg",
+    "source_rating": 4.6,
+    "rating_conflict": 0,
+    "external_id": "SAVARGURI-047",
+    "category_key": "south-indian"
   },
   {
     "product_name": "Idli Sambar",
     "category": "South Indian",
     "price": 69,
-    "image_url": "https://commons.wikimedia.org/wiki/Special:FilePath/Idli_Sambar(South_Indian).jpg"
+    "image_url": "https://commons.wikimedia.org/wiki/Special:FilePath/Idli_Sambar(South_Indian).jpg",
+    "source_rating": 4.5,
+    "rating_conflict": 0,
+    "external_id": "SAVARGURI-048",
+    "category_key": "south-indian"
   },
   {
     "product_name": "Thatte Idli",
     "category": "South Indian",
     "price": 79,
-    "image_url": "https://commons.wikimedia.org/wiki/Special:FilePath/Thatte_Idli_(2).jpg"
+    "image_url": "https://commons.wikimedia.org/wiki/Special:FilePath/Thatte_Idli_(2).jpg",
+    "source_rating": 4.6,
+    "rating_conflict": 0,
+    "external_id": "SAVARGURI-049",
+    "category_key": "south-indian"
   },
   {
     "product_name": "Vada",
     "category": "South Indian",
     "price": 59,
-    "image_url": "https://commons.wikimedia.org/wiki/Special:FilePath/Medu_Vada.JPG"
+    "image_url": "https://commons.wikimedia.org/wiki/Special:FilePath/Medu_Vada.JPG",
+    "source_rating": 4.4,
+    "rating_conflict": 0,
+    "external_id": "SAVARGURI-050",
+    "category_key": "south-indian"
   },
   {
     "product_name": "Gulab Jamun",
     "category": "Desserts",
     "price": 79,
-    "image_url": "https://commons.wikimedia.org/wiki/Special:FilePath/Gulab_Jamun.jpg"
+    "image_url": "https://commons.wikimedia.org/wiki/Special:FilePath/Gulab_Jamun.jpg",
+    "source_rating": 4.8,
+    "rating_conflict": 0,
+    "external_id": "SAVARGURI-051",
+    "category_key": "desserts"
   },
   {
     "product_name": "Qubani Ka Meetha",
     "category": "Desserts",
     "price": 129,
-    "image_url": "https://commons.wikimedia.org/wiki/Special:FilePath/Khobani_Ka_Meetha.JPG"
+    "image_url": "https://commons.wikimedia.org/wiki/Special:FilePath/Khobani_Ka_Meetha.JPG",
+    "source_rating": 4.7,
+    "rating_conflict": 0,
+    "external_id": "SAVARGURI-052",
+    "category_key": "desserts"
   },
   {
     "product_name": "Double Ka Meetha",
     "category": "Desserts",
     "price": 129,
-    "image_url": "https://commons.wikimedia.org/wiki/Special:FilePath/Double_ka_meetha.jpg"
+    "image_url": "https://commons.wikimedia.org/wiki/Special:FilePath/Double_ka_meetha.jpg",
+    "source_rating": 4.6,
+    "rating_conflict": 0,
+    "external_id": "SAVARGURI-053",
+    "category_key": "desserts"
   },
   {
     "product_name": "Gajar Ka Halwa",
     "category": "Desserts",
     "price": 119,
-    "image_url": "https://commons.wikimedia.org/wiki/Special:FilePath/Gajar_Ka_Halwa_a_famous_Indian_Sweet_Dish_01.jpg"
+    "image_url": "https://commons.wikimedia.org/wiki/Special:FilePath/Gajar_Ka_Halwa_a_famous_Indian_Sweet_Dish_01.jpg",
+    "source_rating": 4.5,
+    "rating_conflict": 0,
+    "external_id": "SAVARGURI-054",
+    "category_key": "desserts"
   },
   {
     "product_name": "Rasmalai",
     "category": "Desserts",
     "price": 99,
-    "image_url": "https://commons.wikimedia.org/wiki/Special:FilePath/Rasmalai_Indian_Sweet.JPG"
+    "image_url": "https://commons.wikimedia.org/wiki/Special:FilePath/Rasmalai_Indian_Sweet.JPG",
+    "source_rating": 4.8,
+    "rating_conflict": 0,
+    "external_id": "SAVARGURI-055",
+    "category_key": "desserts"
   },
   {
     "product_name": "Mango Lassi",
     "category": "Beverages",
     "price": 99,
-    "image_url": "https://commons.wikimedia.org/wiki/Special:FilePath/Mango-Lassi.jpg"
+    "image_url": "https://commons.wikimedia.org/wiki/Special:FilePath/Mango-Lassi.jpg",
+    "source_rating": 4.7,
+    "rating_conflict": 0,
+    "external_id": "SAVARGURI-056",
+    "category_key": "beverages"
   },
   {
     "product_name": "Sweet Lassi",
     "category": "Beverages",
     "price": 79,
-    "image_url": "https://commons.wikimedia.org/wiki/Special:FilePath/Lassi(sweet).JPG"
+    "image_url": "https://commons.wikimedia.org/wiki/Special:FilePath/Lassi(sweet).JPG",
+    "source_rating": 4.6,
+    "rating_conflict": 0,
+    "external_id": "SAVARGURI-057",
+    "category_key": "beverages"
   },
   {
     "product_name": "Salted Lassi",
     "category": "Beverages",
     "price": 79,
-    "image_url": "https://commons.wikimedia.org/wiki/Special:FilePath/Buttermilk_-_Home_-_Uttar_Pradesh.jpg"
+    "image_url": "https://commons.wikimedia.org/wiki/Special:FilePath/Buttermilk_-_Home_-_Uttar_Pradesh.jpg",
+    "source_rating": 4.3,
+    "rating_conflict": 0,
+    "external_id": "SAVARGURI-058",
+    "category_key": "beverages"
   },
   {
     "product_name": "Badam Milkshake",
     "category": "Beverages",
     "price": 129,
-    "image_url": "https://commons.wikimedia.org/wiki/Special:FilePath/BadamMilk.JPG"
+    "image_url": "https://commons.wikimedia.org/wiki/Special:FilePath/BadamMilk.JPG",
+    "source_rating": 4.7,
+    "rating_conflict": 0,
+    "external_id": "SAVARGURI-059",
+    "category_key": "beverages"
   },
   {
     "product_name": "Masala Chai",
     "category": "Beverages",
     "price": 49,
-    "image_url": "https://commons.wikimedia.org/wiki/Special:FilePath/Masala_Chai.JPG"
+    "image_url": "https://commons.wikimedia.org/wiki/Special:FilePath/Masala_Chai.JPG",
+    "source_rating": 4.5,
+    "rating_conflict": 0,
+    "external_id": "SAVARGURI-060",
+    "category_key": "beverages"
   }
 ]

@@ -1,4 +1,4 @@
-
+﻿
 import { useState } from "react";
 import {
   Menu,
@@ -7,6 +7,8 @@ import {
   Search,
   UserRound,
   LogOut,
+  MapPin,
+  ClipboardList,
 } from "lucide-react";
 
 export default function Navbar({
@@ -15,6 +17,8 @@ export default function Navbar({
   customer,
   onAccountClick,
   onLogout,
+  onAddressesClick,
+  onOrdersClick,
 }) {
   const [menuOpen, setMenuOpen] = useState(false);
 
@@ -88,6 +92,32 @@ export default function Navbar({
 
         {customer ? (
           <div className="account-actions">
+            <button
+              className="address-nav-button"
+              onClick={() => {
+                setMenuOpen(false);
+                onOrdersClick?.();
+              }}
+              aria-label="View my orders"
+              title="My Orders"
+            >
+              <ClipboardList size={17} />
+              <span>My Orders</span>
+            </button>
+
+            <button
+              className="address-nav-button"
+              onClick={() => {
+                setMenuOpen(false);
+                onAddressesClick?.();
+              }}
+              aria-label="Manage saved addresses"
+              title="Saved addresses"
+            >
+              <MapPin size={17} />
+              <span>Addresses</span>
+            </button>
+
             <div className="account-welcome">
               <UserRound size={17} />
               <span>
@@ -125,3 +155,5 @@ export default function Navbar({
     </header>
   );
 }
+
+

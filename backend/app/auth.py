@@ -7,6 +7,7 @@ from fastapi import Depends, HTTPException, status
 from fastapi.security import HTTPBearer, HTTPAuthorizationCredentials
 from pwdlib import PasswordHash
 
+import psycopg
 from app.database import get_connection
 
 
@@ -98,7 +99,7 @@ def get_current_customer(
             """
             SELECT id, full_name, email, phone, role, is_active
             FROM customers
-            WHERE id = ?
+            WHERE id = %s
             """,
             (customer_id,),
         ).fetchone()

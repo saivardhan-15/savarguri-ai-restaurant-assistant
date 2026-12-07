@@ -21,7 +21,13 @@ STOP_WORDS = {
     "five", "four", "three", "two", "one", "six", "seven",
     "eight", "nine", "ten", "first", "top", "best",
     "inexpensive", "most", "least", "rated", "rating",
-    "in", "stock", "rupees", "rs"
+    "in", "stock", "rupees", "rs",
+    "place", "order", "ordering", "add", "put", "cart",
+    "eat", "eating", "hungry", "share", "options",
+    "suggest", "suggestions", "meal", "something",
+    "yes", "yeah", "sure", "go", "ahead",
+    "get", "second", "third", "fourth", "fifth",
+    "sixth", "seventh", "eighth", "ninth", "tenth"
 }
 
 NUMBER_WORDS = {
@@ -135,6 +141,11 @@ def _get_price_limit(query: str):
 
 def _get_menu_context(connection, query: str) -> str:
     query_lower = query.lower()
+    asks_general_food = bool(re.search(
+        r"what can i eat|what should i eat|what to eat|"
+        r"hungry|something to eat|food options|meal suggestions",
+        query_lower
+    ))
 
     menu_keywords = (
         "menu", "dish", "dishes", "food", "price", "cost",
@@ -146,6 +157,8 @@ def _get_menu_context(connection, query: str) -> str:
         "veg", "vegetarian", "non-veg", "nonveg",
         "cheapest", "cheaper", "cheap", "expensive",
         "costliest", "under", "below", "rupees",
+        "eat", "eating", "hungry", "meal", "options",
+        "suggestions", "craving",
         "recommend", "recommendation", "₹", "rs."
     )
 
@@ -155,8 +168,8 @@ def _get_menu_context(connection, query: str) -> str:
     sections = []
 
     total_dishes = connection.execute(
-        "SELECT COUNT(*) FROM menu_items"
-    ).fetchone()[0]
+        "SELECT COUNT(*) AS total FROM menu_items"
+    ).fetchone()["total"]
 
     sections.append(
         f"Total dishes in the current database: {total_dishes}"
@@ -177,7 +190,7 @@ def _get_menu_context(connection, query: str) -> str:
 
     if is_vegetarian:
         placeholders = ", ".join(
-            "?" for _ in VEGETARIAN_CATEGORY_NAMES
+            "%s" for _ in VEGETARIAN_CATEGORY_NAMES
         )
 
         conditions.append(
@@ -229,7 +242,7 @@ def _get_menu_context(connection, query: str) -> str:
 
     if price_limit is not None:
         operator = "<=" if inclusive_price else "<"
-        conditions.append(f"m.source_price {operator} ?")
+        conditions.append(f"m.source_price {operator} %s")
         parameters.append(price_limit)
 
     # Category filters.
@@ -267,7 +280,7 @@ def _get_menu_context(connection, query: str) -> str:
                     FROM menu_item_categories mic
                     JOIN categories c ON c.id = mic.category_id
                     WHERE mic.menu_item_id = m.id
-                      AND c.category_name LIKE ?
+                      AND c.category_name LIKE %s
                 )
                 """
             )
@@ -289,7 +302,7 @@ def _get_menu_context(connection, query: str) -> str:
             """
             SELECT 1
             FROM menu_items
-            WHERE LOWER(TRIM(product_name)) = ?
+            WHERE LOWER(TRIM(product_name)) = %s
             LIMIT 1
             """,
             (exact_name,)
@@ -297,7 +310,7 @@ def _get_menu_context(connection, query: str) -> str:
 
         if exact_exists:
             conditions.append(
-                "LOWER(TRIM(m.product_name)) = ?"
+                "LOWER(TRIM(m.product_name)) = %s"
             )
             parameters.append(exact_name)
 
@@ -308,13 +321,13 @@ def _get_menu_context(connection, query: str) -> str:
                 conditions.append(
                     """
                     (
-                        LOWER(m.product_name) LIKE ?
+                        LOWER(m.product_name) LIKE %s
                         OR EXISTS (
                             SELECT 1
                             FROM menu_item_categories mic
                             JOIN categories c ON c.id = mic.category_id
                             WHERE mic.menu_item_id = m.id
-                              AND LOWER(c.category_name) LIKE ?
+                              AND LOWER(c.category_name) LIKE %s
                         )
                     )
                     """
@@ -350,12 +363,16 @@ def _get_menu_context(connection, query: str) -> str:
         order_clause = "m.source_price ASC, m.product_name ASC"
     elif asks_most_expensive:
         order_clause = "m.source_price DESC, m.product_name ASC"
-    elif asks_rating:
-        order_clause = "m.source_rating DESC, m.product_name ASC"
+    elif asks_rating or asks_general_food:
+        order_clause = (
+            "m.source_rating DESC NULLS LAST, m.product_name ASC"
+        )
     else:
         order_clause = "m.product_name ASC"
 
-    if asks_cheapest or asks_most_expensive:
+    if asks_general_food:
+        limit = 8
+    elif asks_cheapest or asks_most_expensive or asks_rating:
         limit = _get_requested_count(query)
     else:
         limit = 60
@@ -374,7 +391,7 @@ def _get_menu_context(connection, query: str) -> str:
             m.source_price,
             m.source_rating,
             m.is_available,
-            GROUP_CONCAT(DISTINCT c.category_name) AS categories
+            STRING_AGG(DISTINCT c.category_name, ', ') AS categories
         FROM menu_items m
         LEFT JOIN menu_item_categories mic
             ON mic.menu_item_id = m.id
@@ -383,7 +400,7 @@ def _get_menu_context(connection, query: str) -> str:
         {where_clause}
         GROUP BY m.id
         ORDER BY {order_clause}
-        LIMIT ?
+        LIMIT %s
         """,
         parameters + [limit]
     ).fetchall()
@@ -443,27 +460,27 @@ def _get_menu_context(connection, query: str) -> str:
             )
 
         if asks_cheapest:
-            heading = "Cheapest matching dishes from SQLite:"
+            heading = "Cheapest matching dishes from PostgreSQL:"
         elif asks_most_expensive:
-            heading = "Most expensive matching dishes from SQLite:"
+            heading = "Most expensive matching dishes from PostgreSQL:"
         elif price_limit is not None:
             heading = (
                 f"Matching dishes within the requested price limit "
                 f"of ₹{price_limit:,.2f}:"
             )
         elif is_vegetarian:
-            heading = "Matching vegetarian dishes from SQLite:"
+            heading = "Matching vegetarian dishes from PostgreSQL:"
         elif is_non_vegetarian:
-            heading = "Matching non-vegetarian dishes from SQLite:"
+            heading = "Matching non-vegetarian dishes from PostgreSQL:"
         else:
-            heading = "Matching menu items from SQLite:"
+            heading = "Matching menu items from PostgreSQL:"
 
         sections.append(
             heading + "\n" + "\n".join(product_lines)
         )
 
         sections.append(
-            "IMPORTANT: Use these SQLite results as the source of truth "
+            "IMPORTANT: Use these PostgreSQL results as the source of truth "
             "for dish names, prices, availability, categories, and ratings. "
             "Do not claim that an unlisted dish matches the customer's filters."
         )
@@ -471,7 +488,7 @@ def _get_menu_context(connection, query: str) -> str:
     else:
         sections.append(
             "No menu items matched the requested filters in the current "
-            "SQLite database. Clearly tell the customer that no matching "
+            "PostgreSQL database. Clearly tell the customer that no matching "
             "items were found. Do not invent dishes or prices."
         )
 
@@ -486,8 +503,16 @@ def _get_customer_order_context(
     """Retrieve only the authenticated customer's own orders."""
 
     order_keywords = (
-        "order", "orders", "ordered", "purchase",
-        "purchased", "delivery status", "tracking"
+        "my order", "my orders", "recent orders",
+        "order history", "show orders", "list orders",
+        "view orders", "order status", "order number",
+        "track my order", "tracking my order",
+        "where is my order", "what happened to my order",
+        "delivery status", "payment status",
+        "refund for my order", "has it arrived",
+        "is it delivered", "shipment status",
+        "what did i order", "items i ordered",
+        "my purchase history"
     )
 
     if not any(keyword in query.lower() for keyword in order_keywords):
@@ -516,8 +541,8 @@ def _get_customer_order_context(
                 total_amount, order_status, payment_method,
                 payment_status, created_at, updated_at
             FROM orders
-            WHERE customer_id = ?
-              AND order_number = ?
+            WHERE customer_id = %s
+              AND order_number = %s
             """,
             (customer_id, order_number)
         ).fetchone()
@@ -535,7 +560,7 @@ def _get_customer_order_context(
                 total_amount, order_status, payment_method,
                 payment_status, created_at, updated_at
             FROM orders
-            WHERE customer_id = ?
+            WHERE customer_id = %s
             ORDER BY created_at DESC, id DESC
             LIMIT 5
             """,
@@ -555,7 +580,7 @@ def _get_customer_order_context(
             """
             SELECT product_name, unit_price, quantity, line_total
             FROM order_items
-            WHERE order_id = ?
+            WHERE order_id = %s
             ORDER BY id
             """,
             (order["id"],)
@@ -592,20 +617,42 @@ Items:
 
 def retrieve_database_context(
     query: str,
-    customer_id: int | None = None
+    customer_id: int | None = None,
+    conversation_history: list[dict] | None = None
 ) -> str:
     """
     Retrieve database context separately for every question
     in a combined customer message.
     """
 
+    # Use the latest previous user message for short follow-ups.
+    menu_query = query
+    is_short_follow_up = (
+        len(query.split()) <= 8
+        and bool(re.search(
+            r"\b(yes|yeah|yep|sure|please|share|show|more|"
+            r"those|them|it|its|this|that|options|same|first|"
+            r"second|third|fourth|fifth|cheaper|similar|another|alternative|"
+            r"status|payment|delivery|tracking|go ahead|continue)\b",
+            query.lower()
+        ))
+    )
+
+    if is_short_follow_up and conversation_history:
+        for message in conversation_history:
+            if message.get("role") == "user":
+                previous_query = message.get("content", "").strip()
+                if previous_query:
+                    menu_query = previous_query + "\n" + query
+                break
+
     connection = get_connection()
 
     try:
-        # Split a message into individual questions.
+        # Split the current request and relevant follow-up context.
         questions = [
             part.strip()
-            for part in re.split(r"\?\s*|\n+", query)
+            for part in re.split(r"\?\s*|\n+", menu_query)
             if part.strip()
         ]
 
@@ -623,7 +670,7 @@ def retrieve_database_context(
         # Retrieve customer-specific order information.
         order_context = _get_customer_order_context(
             connection,
-            query,
+            menu_query,
             customer_id
         )
 

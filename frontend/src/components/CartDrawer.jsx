@@ -7,6 +7,7 @@ export default function CartDrawer({
   cartItems,
   onUpdateQuantity,
   onRemoveItem,
+  onClearCart,
   onCheckout,
 }) {
   const subtotal = cartItems.reduce(
@@ -118,6 +119,13 @@ export default function CartDrawer({
                 onClick={onCheckout}
               >
                 Proceed to Checkout
+              </button>
+
+              <button
+                className="continue-shopping"
+                onClick={onClearCart}
+              >
+                Clear Cart
               </button>
 
               <button
