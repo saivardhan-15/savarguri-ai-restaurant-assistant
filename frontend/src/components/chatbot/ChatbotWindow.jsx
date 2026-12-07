@@ -1,4 +1,4 @@
-﻿import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { X, Send } from "lucide-react";
 
 import namasteChef from "../../assets/chatbotImages/vantaRaj_Chatbot_Namaste_pose.png";
@@ -180,7 +180,7 @@ function formatCart(cart) {
 
   const lines = items.map(
     (item) =>
-      `- **${item.product_name}** × ${item.quantity} — ${formatCurrency(item.line_total)}`
+      `- **${item.product_name}** x ${item.quantity} — ${formatCurrency(item.line_total)}`
   );
 
   return [
@@ -423,13 +423,13 @@ export default function ChatbotWindow({ onClose, onCartUpdated, currentCustomer 
 
           const { product, quantity } = validatedItems[0];
 
-          return `Done! I've added **${quantity} × ${product.product_name}** to your cart.\n\nItem price: ${formatCurrency(product.source_price)} each.\nCart subtotal: **${formatCurrency(response.subtotal)}**.`;
+          return `Done! I've added **${quantity} x ${product.product_name}** to your cart.\n\nItem price: ${formatCurrency(product.source_price)} each.\nCart subtotal: **${formatCurrency(response.subtotal)}**.`;
         }
 
         const summary = validatedItems
           .map(
             ({ product, quantity }) =>
-              `- **${product.product_name}** × ${quantity}`
+              `- **${product.product_name}** x ${quantity}`
           )
           .join("\n");
 
@@ -500,7 +500,7 @@ export default function ChatbotWindow({ onClose, onCartUpdated, currentCustomer 
 
   function checkoutReviewMessage(cart, addressData) {
     const itemLines = (cart.items || []).map(
-      (item) => `- **${item.product_name}** × ${item.quantity} — ${formatCurrency(item.line_total)}`
+      (item) => `- **${item.product_name}** x ${item.quantity} — ${formatCurrency(item.line_total)}`
     );
 
     const subtotal = Number(cart.subtotal || 0);
